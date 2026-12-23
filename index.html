@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHPS Karlakoppa — School Media Portal | ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #0f4c5c;
+      --brand-dark: #09323d;
+      --accent: #d97706;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+    }
+
+    body {
+      font-family: 'Inter', 'Anek Kannada', sans-serif;
+      background-color: var(--surface);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .font-kn {
+      font-family: 'Baloo Tamma 2', 'Anek Kannada', 'Inter', sans-serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Cinema Drift 15-Slot Hero Animation */
+    @keyframes cinemaDrift {
+      0% { transform: scale(1.02) translate3d(0, 0, 0); }
+      50% { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1.02) translate3d(0, 0, 0); }
+    }
+
+    .hero-drift-active {
+      animation: cinemaDrift 14s ease-in-out infinite;
+    }
+
+    .hero-slide {
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Print A4 MIS Report Styling */
+    @media print {
+      body * { visibility: hidden; }
+      #misPrintArea, #misPrintArea * { visibility: visible; }
+      #misPrintArea {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        background: #ffffff !important;
+        padding: 16px;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Top Sync & Cross-Device Status Banner -->
+  <div id="syncStatusBanner" class="bg-slate-900 text-slate-100 text-xs sm:text-sm px-4 py-2.5 border-b border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="syncDot" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+        <span id="syncSourceLabel" class="font-semibold text-amber-300">Source: Default Slots</span>
+        <span id="syncDetailText" class="text-slate-300 truncate">Browser-only edits stay local until you publish manifest.json to GitHub Pages or configure a Remote JSON Feed.</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btnRefreshManifest" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium transition">
+          Sync Now
+        </button>
+        <button type="button" id="btnOpenAdminTop" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition">
+          Admin (1234)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Bilingual Switcher -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-[#0f4c5c] text-white flex items-center justify-center font-bold text-lg shadow shrink-0">
+          GH
+        </div>
+        <div class="min-w-0">
+          <h1 id="schoolTitle" class="text-base sm:text-xl font-bold text-[#0f4c5c] leading-tight truncate">
+            GHPS Karlakoppa
+          </h1>
+          <p id="schoolSubtitle" class="text-xs sm:text-sm text-slate-600 font-kn truncate">
+            ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ • Badami Taluk, Bagalkot
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-2">
+        <a href="#heroSection" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100" data-i18n="navHero">Hero</a>
+        <a href="#gallerySection" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100" data-i18n="navGallery">Gallery</a>
+        <a href="#misSection" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100" data-i18n="navMis">MIS Report</a>
+        <button type="button" id="btnLangToggle" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#0f4c5c] text-[#0f4c5c] hover:bg-[#0f4c5c] hover:text-white transition">
+          ಕನ್ನಡ / EN
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-10">
+
+    <!-- Vision & Mission Strip -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[#0f4c5c] mb-1" data-i18n="visionLabel">Vision • ದೂರದೃಷ್ಟಿ</div>
+        <p class="font-kn text-base sm:text-lg font-semibold text-slate-900">
+          ಪ್ರತಿಯೊಂದು ಮಗುವಿಗೂ ಗುಣಮಟ್ಟದ, ಸಮಗ್ರ ಮತ್ತು ಆಧುನಿಕ ಸರ್ಕಾರಿ ಶಿಕ್ಷಣವನ್ನು ನೀಡುವುದು.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Delivering inclusive, joyful, and modern government primary education to every child in Karlakoppa.
+        </p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-amber-700 mb-1" data-i18n="missionLabel">Mission • ಧ್ಯೇಯ</div>
+        <p class="font-kn text-base sm:text-lg font-semibold text-slate-900">
+          ಕನ್ನಡ ಮಾಧ್ಯಮದ ಸಂಸ್ಕೃತಿಯೊಂದಿಗೆ ಡಿಜಿಟಲ್ ಕಲಿಕೆ, ಕ್ರೀಡೆ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಪ್ರತಿಭೆಯನ್ನು ಪೋಷಿಸುವುದು.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Nurturing Kannada heritage alongside digital literacy, sports, and community-shared media records.
+        </p>
+      </div>
+    </section>
+
+    <!-- 15-Slot Cinema Drift Hero Showcase -->
+    <section id="heroSection" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-900" data-i18n="heroHeading">Cinema Drift Showcase (15 Slots)</h2>
+          <p class="text-xs sm:text-sm text-slate-600" data-i18n="heroSub">Auto-drifting school highlights synced from Cloudinary URLs, repo media, or manifest.json.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnPrevSlide" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-sm font-semibold">← Prev</button>
+          <span id="heroCounter" class="px-3 py-2 rounded-xl bg-[#0f4c5c] text-white text-xs sm:text-sm font-semibold mono">1 / 15</span>
+          <button type="button" id="btnNextSlide" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-sm font-semibold">Next →</button>
+        </div>
+      </div>
+
+      <div class="relative w-full h-[320px] sm:h-[440px] lg:h-[520px] rounded-3xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200">
+        <div id="heroSlidesContainer" class="relative w-full h-full"></div>
+
+        <!-- Caption Overlay -->
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent p-5 sm:p-7 text-white pointer-events-none">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="heroSlotBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-xs font-bold mono">SLOT 01</span>
+            <span id="heroSourceBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur text-xs font-medium">Default</span>
+          </div>
+          <h3 id="heroCaptionEn" class="text-lg sm:text-2xl font-bold">Karlakoppa Campus Highlight 1</h3>
+          <p id="heroCaptionKn" class="font-kn text-sm sm:text-base text-amber-200">ಕರ್ಲಕೊಪ್ಪ ಶಾಲಾ ಮುಖ್ಯಾಂಶ ೧</p>
+        </div>
+      </div>
+
+      <!-- 15 Dot Pagination Controls -->
+      <div id="heroDots" class="flex flex-wrap items-center justify-center gap-1.5 pt-1"></div>
+    </section>
+
+    <!-- Filterable Gallery Section -->
+    <section id="gallerySection" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-900" data-i18n="galleryHeading">School Media Gallery</h2>
+          <p class="text-xs sm:text-sm text-slate-600" data-i18n="gallerySub">Photos and videos auto-play smoothly when visible on screen.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="galleryFilters">
+          <button type="button" data-filter="All" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f4c5c] text-white">All</button>
+          <button type="button" data-filter="Photos" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Photos</button>
+          <button type="button" data-filter="Videos" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Videos</button>
+          <button type="button" data-filter="Events" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Events</button>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- MIS Summary Section (A4 Printable) -->
+    <section id="misSection" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-[#0f4c5c]">MIS Media Summary (A4 Printable)</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Audit slot assignments, Cloudinary/repo URLs, and cross-device sync readiness.</p>
+        </div>
+        <button type="button" id="btnPrintMis" class="px-4 py-2 rounded-xl bg-[#0f4c5c] hover:bg-[#09323d] text-white text-sm font-semibold transition">
+          Print A4 MIS Report
+        </button>
+      </div>
+
+      <div id="misPrintArea" class="space-y-4">
+        <div class="border-b border-slate-200 pb-3 flex flex-wrap justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">GHPS Karlakoppa — Media Inventory &amp; Sync Audit</h3>
+            <p class="font-kn text-sm text-slate-600">ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ, ಬಾದಾಮಿ ತಾಲೂಕು, ಬಾಗಲಕೋಟೆ</p>
+          </div>
+          <div class="text-xs text-slate-500 mono" id="misTimestamp"></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Hero Slots Configured</div>
+            <div id="misHeroCount" class="text-xl font-bold text-[#0f4c5c]">0 / 15</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Cloudinary Links</div>
+            <div id="misCloudinaryCount" class="text-xl font-bold text-amber-600">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Gallery Items</div>
+            <div id="misGalleryCount" class="text-xl font-bold text-slate-900">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Active Data Source</div>
+            <div id="misSourceText" class="text-sm font-bold text-emerald-700 mt-1">Default</div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-2 border border-slate-200">Slot</th>
+                <th class="p-2 border border-slate-200">Title (EN / KN)</th>
+                <th class="p-2 border border-slate-200">Source</th>
+                <th class="p-2 border border-slate-200">URL / Path</th>
+              </tr>
+            </thead>
+            <tbody id="misTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Modal (PIN Gate + Cloudinary Link Paste + Sync Controls) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-slate-200 shadow-2xl p-5 sm:p-7 space-y-6 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-[#0f4c5c]">Admin Console — GHPS Karlakoppa</h2>
+          <p class="text-xs text-slate-500">PIN-gated Cloudinary link publisher, 15-slot hero manager &amp; manifest.json sync</p>
+        </div>
+        <button type="button" id="btnCloseAdmin" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold">✕ Close</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminPinGate" class="space-y-5">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <p class="text-sm text-slate-700">
+            Enter Staff PIN (<span class="mono font-bold">1234</span>). Uses SHA-256 on HTTPS/localhost with a safe fallback for <span class="mono">file://</span> previews.
+          </p>
+          <form id="adminPinForm" class="flex flex-wrap items-center gap-2">
+            <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" class="px-3.5 py-2 rounded-xl border border-slate-300 mono text-sm w-44" placeholder="PIN (1234)" autocomplete="off" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#0f4c5c] hover:bg-[#09323d] text-white text-sm font-semibold">Unlock Admin</button>
+          </form>
+          <p id="pinErrorMsg" class="text-xs text-rose-600 font-medium hidden"></p>
+        </div>
+
+        <!-- Quick Jump Cloudinary Paste on Login -->
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-amber-900">Quick Jump: Paste Cloudinary Link (Unlocks with PIN 1234)</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-semibold">Cloudinary Ready</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Target</label>
+              <select id="loginTarget" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                <option value="hero">Hero Slot (1–15)</option>
+                <option value="gallery">Gallery Item</option>
+              </select>
+            </div>
+            <div id="loginSlotWrap">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Hero Slot</label>
+              <select id="loginSlot" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">PIN</label>
+              <input id="loginQuickPin" type="password" inputmode="numeric" maxlength="8" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white mono text-sm" placeholder="1234" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Cloudinary Photo or Video URL</label>
+            <input id="loginCloudinaryUrl" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white mono text-sm" placeholder="https://res.cloudinary.com/<cloud>/image/upload/..." />
+          </div>
+          <button type="button" id="btnLoginJumpPaste" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold">
+            Unlock &amp; Load in Cloudinary Publisher
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlocked Admin Workspace -->
+      <div id="adminWorkspace" class="hidden space-y-6">
+
+        <!-- Front-and-Center Cloudinary Link Paste Panel -->
+        <section class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-[#0f4c5c]/25 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-[#0f4c5c]">Cloudinary Photo / Video Link Publisher</h3>
+              <p class="text-xs text-slate-600">Paste any <span class="mono">https://res.cloudinary.com/...</span> URL (or valid HTTPS media URL), preview diagnostics, and save.</p>
+            </div>
+            <span id="cloudinaryDiagBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Waiting for URL</span>
+          </div>
+
+          <form id="cloudinaryForm" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 space-y-3">
+              <div>
+                <label for="cldUrlInput" class="block text-xs font-semibold text-slate-700 mb-1">Cloudinary / HTTPS Media URL *</label>
+                <input id="cldUrlInput" type="url" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white mono text-xs sm:text-sm" placeholder="https://res.cloudinary.com/demo/image/upload/sample.jpg" />
+                <p id="cldValidationMsg" class="text-xs mt-1 text-slate-500"></p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="cldTarget" class="block text-xs font-semibold text-slate-700 mb-1">Target</label>
+                  <select id="cldTarget" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                    <option value="hero">Hero Slot (1–15)</option>
+                    <option value="gallery">Gallery Item</option>
+                  </select>
+                </div>
+                <div id="cldSlotWrap">
+                  <label for="cldSlot" class="block text-xs font-semibold text-slate-700 mb-1">Hero Slot</label>
+                  <select id="cldSlot" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm"></select>
+                </div>
+                <div>
+                  <label for="cldCategory" class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                  <select id="cldCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                    <option value="Photos">Photos</option>
+                    <option value="Videos">Videos</option>
+                    <option value="Events">Events</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="cldTitleEn" class="block text-xs font-semibold text-slate-700 mb-1">Title (English)</label>
+                  <input id="cldTitleEn" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Annual Day Celebration" />
+                </div>
+                <div>
+                  <label for="cldTitleKn" class="block text-xs font-semibold text-slate-700 mb-1">Title (Kannada)</label>
+                  <input id="cldTitleKn" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-kn text-sm" placeholder="ವಾರ್ಷಿಕೋತ್ಸವ ಸಂಭ್ರಮ" />
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                <input id="cldOptimizeImg" type="checkbox" checked class="rounded border-slate-300 text-[#0f4c5c]" />
+                <span>Auto-apply Cloudinary <span class="mono">f_auto,q_auto</span> optimization for images</span>
+              </label>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-[#0f4c5c] hover:bg-[#09323d] text-white text-sm font-semibold">
+                  Save to Portal
+                </button>
+                <button type="button" id="btnResetSlot" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-semibold">
+                  Delete / Reset Slot
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Preview & Diagnostics -->
+            <div class="lg:col-span-5 flex flex-col gap-2">
+              <div class="text-xs font-semibold text-slate-700">Live Preview &amp; Load Diagnostics</div>
+              <div id="cldPreviewFrame" class="relative w-full h-52 rounded-2xl bg-slate-900 border border-slate-300 overflow-hidden flex items-center justify-center text-slate-400 text-xs p-3 text-center">
+                Paste a Cloudinary URL to preview
+              </div>
+              <div id="cldCleanedUrl" class="text-[11px] mono bg-white border border-slate-200 rounded-xl p-2 text-slate-600 break-all">
+                Cleaned URL: —
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Cross-Device Sync & manifest.json Controls -->
+        <section class="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-amber-950">Cross-Device Sync &amp; manifest.json</h3>
+              <p class="text-xs text-amber-900">
+                Warning: Browser-only edits (localStorage/IndexedDB) stay on this device. To show updates on phones/PCs, publish <span class="mono">manifest.json</span> to GitHub Pages or use a Remote JSON Feed URL.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="remoteManifestUrlInput" type="url" class="flex-1 px-3.5 py-2 rounded-xl border border-amber-300 bg-white mono text-xs sm:text-sm" placeholder="Optional Remote Manifest / JSON Feed URL (e.g. https://user.github.io/repo/manifest.json)" />
+            <button type="button" id="btnSaveRemoteUrl" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold shrink-0">
+              Save &amp; Fetch
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnDownloadManifest" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold">
+              Download manifest.json
+            </button>
+            <button type="button" id="btnCopyManifest" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs sm:text-sm font-semibold">
+              Copy manifest.json
+            </button>
+            <button type="button" id="btnClearLocalCache" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold">
+              Clear Local Cache
+            </button>
+          </div>
+
+          <textarea id="manifestPreviewArea" rows="6" readonly class="w-full p-3 rounded-xl bg-slate-950 text-emerald-300 mono text-xs border border-slate-800"></textarea>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 no-print">
+    <div class="bg-slate-900 rounded-3xl max-w-4xl w-full overflow-hidden border border-slate-700 shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-800 text-white">
+        <div class="min-w-0">
+          <h3 id="lightboxTitle" class="text-sm sm:text-base font-bold truncate"></h3>
+          <p id="lightboxSub" class="font-kn text-xs text-amber-300 truncate"></p>
+        </div>
+        <button type="button" id="btnCloseLightbox" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">✕ Close</button>
+      </div>
+      <div id="lightboxStage" class="w-full max-h-[72vh] flex items-center justify-center bg-black p-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm px-4 py-3 rounded-2xl shadow-xl text-sm font-medium text-white no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const HERO_COUNT = 15;
+      const PIN_PLAIN = '1234';
+      const PIN_SHA256_EXPECTED = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+
+      const LS_HERO_KEY = 'ghps_karlakoppa_hero_v2';
+      const LS_GALLERY_KEY = 'ghps_karlakoppa_gallery_v2';
+      const LS_REMOTE_MANIFEST_KEY = 'ghps_karlakoppa_remote_manifest_url';
+      const LS_LANG_KEY = 'ghps_karlakoppa_lang';
+      const IDB_DB_NAME = 'ghps_karlakoppa_cache_db';
+      const IDB_STORE = 'snapshots';
+
+      const I18N = {
+        en: {
+          navHero: 'Hero',
+          navGallery: 'Gallery',
+          navMis: 'MIS Report',
+          visionLabel: 'Vision • ದೂರದೃಷ್ಟಿ',
+          missionLabel: 'Mission • ಧ್ಯೇಯ',
+          heroHeading: 'Cinema Drift Showcase (15 Slots)',
+          heroSub: 'Auto-drifting school highlights synced from Cloudinary URLs, repo media, or manifest.json.',
+          galleryHeading: 'School Media Gallery',
+          gallerySub: 'Photos and videos auto-play smoothly when visible on screen.'
+        },
+        kn: {
+          navHero: 'ಮುಖಪುಟ ಸ್ಲೈಡ್',
+          navGallery: 'ಗ್ಯಾಲರಿ',
+          navMis: 'ಎಂ.ಐ.ಎಸ್ ವರದಿ',
+          visionLabel: 'ದೂರದೃಷ್ಟಿ • Vision',
+          missionLabel: 'ಧ್ಯೇಯ • Mission',
+          heroHeading: 'ಸಿನಿಮಾ ಡ್ರಿಫ್ಟ್ ಪ್ರದರ್ಶನ (೧೫ ಸ್ಲಾಟ್‌ಗಳು)',
+          heroSub: 'ಕ್ಲೌಡಿನರಿ ಲಿಂಕ್‌ಗಳು, ರೆಪೊ ಫೋಟೋಗಳು ಅಥವಾ manifest.json ಮೂಲಕ ಸಿಂಕ್ ಆದ ಶಾಲಾ ಕ್ಷಣಗಳು.',
+          galleryHeading: 'ಶಾಲಾ ಮಾಧ್ಯಮ ಗ್ಯಾಲರಿ',
+          gallerySub: 'ಕಾಣುವ ಫೋಟೋ ಮತ್ತು ವಿಡಿಯೋಗಳು ತಾನಾಗಿಯೇ ಪ್ಲೇ ಆಗುತ್ತವೆ.'
+        }
+      };
+
+      const ATTACHED_SLOT_FILES = [
+        '01-62207.jpg', '02-62206.jpg', '03-62205.jpg', '04-62201.jpg', '05-62200.jpg',
+        '06-62199.jpg', '07-62198.jpg', '08-62197.jpg', '09-62196.jpg', '10-62195.jpg'
+      ];
+
+      function buildFallbackArtwork(label) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f4c5c"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <rect width="1280" height="720" fill="url(#g)"/>
+          <circle cx="1080" cy="140" r="220" fill="#d97706" fill-opacity="0.18"/>
+          <text x="80" y="320" fill="#f8fafc" font-family="Inter,sans-serif" font-size="52" font-weight="700">GHPS Karlakoppa</text>
+          <text x="80" y="390" fill="#fde68a" font-family="sans-serif" font-size="34">${label}</text>
+          <text x="80" y="455" fill="#cbd5e1" font-family="monospace" font-size="24">Paste Cloudinary URL in Admin (1234) or add ./media/hero/</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      function createDefaultHeroSlots() {
+        return Array.from({ length: HERO_COUNT }, (_, i) => {
+          const slot = i + 1;
+          const file = ATTACHED_SLOT_FILES[i];
+          return {
+            slot,
+            titleEn: file ? `Campus Moment ${slot} (${file})` : `Showcase Slot ${slot}`,
+            titleKn: `ಶಾಲಾ ಕ್ಷಣ ${slot}`,
+            type: 'image',
+            source: file ? 'repo' : 'default',
+            src: file ? `./media/hero/${file}` : buildFallbackArtwork(`Slot ${slot}`),
+            fallbackSrc: buildFallbackArtwork(`Slot ${slot}`)
+          };
+        });
+      }
+
+      function createDefaultGallery() {
+        return [
+          {
+            id: 'def-1',
+            titleEn: 'Morning Assembly & Prayer',
+            titleKn: 'ಬೆಳಗಿನ ಪ್ರಾರ್ಥನೆ ಸಭೆ',
+            category: 'Events',
+            type: 'image',
+            source: 'default',
+            src: buildFallbackArtwork('Morning Assembly'),
+            date: '2026-12-11'
+          },
+          {
+            id: 'def-2',
+            titleEn: 'Kannada Library Reading Circle',
+            titleKn: 'ಕನ್ನಡ ಗ್ರಂಥಾಲಯ ಓದು',
+            category: 'Photos',
+            type: 'image',
+            source: 'default',
+            src: buildFallbackArtwork('Library Circle'),
+            date: '2026-12-11'
+          },
+          {
+            id: 'def-3',
+            titleEn: 'Sports Day Highlight Clip',
+            titleKn: 'ಕ್ರೀಡಾಕೂಟ ವಿಡಿಯೋ ತುಣುಕು',
+            category: 'Videos',
+            type: 'video',
+            source: 'default',
+            src: '',
+            date: '2026-12-11'
+          }
+        ];
+      }
+
+      const state = {
+        lang: localStorage.getItem(LS_LANG_KEY) || 'en',
+        heroSlots: createDefaultHeroSlots(),
+        gallery: createDefaultGallery(),
+        activeSlide: 0,
+        driftTimer: null,
+        galleryFilter: 'All',
+        adminUnlocked: false,
+        dataSource: 'Default Slots',
+        dataSourceKind: 'default',
+        remoteManifestUrl: localStorage.getItem(LS_REMOTE_MANIFEST_KEY) || ''
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg, kind = 'info') {
+        const box = el('toastBox');
+        const colors = {
+          success: 'bg-emerald-700',
+          error: 'bg-rose-700',
+          info: 'bg-slate-900'
+        };
+        box.className = `fixed bottom-5 right-5 z-[60] max-w-sm px-4 py-3 rounded-2xl shadow-xl text-sm font-medium text-white no-print ${colors[kind] || colors.info}`;
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => box.classList.add('hidden'), 3200);
+      }
+
+      // Safe SHA-256 PIN check with graceful fallback for file:// where crypto.subtle may be absent
+      async function verifyPin(pinInput) {
+        const trimmed = String(pinInput || '').trim();
+        if (!trimmed) return false;
+        try {
+          if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+            const bytes = new TextEncoder().encode(trimmed);
+            const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+            const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+            return hex === PIN_SHA256_EXPECTED;
+          }
+        } catch (_) {
+          // Fall through on restricted non-HTTPS origins
+        }
+        return trimmed === PIN_PLAIN;
+      }
+
+      // Cloudinary URL validator & optimizer
+      function parseCloudinaryOrHttpsUrl(rawInput, optimizeImage = true) {
+        const raw = String(rawInput || '').trim();
+        if (!raw) return { valid: false, error: 'URL is required.' };
+
+        let parsed;
+        try {
+          parsed = new URL(raw);
+        } catch (_) {
+          return { valid: false, error: 'Invalid URL format.' };
+        }
+
+        if (parsed.protocol !== 'https:') {
+          return { valid: false, error: 'Only HTTPS URLs are allowed for cross-device viewing.' };
+        }
+
+        const isCloudinary = /(^|\.)res\.cloudinary\.com$/i.test(parsed.hostname);
+        const isVideo = /\/video\/upload\//i.test(parsed.pathname) || /\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(parsed.pathname);
+        let finalUrl = parsed.toString();
+
+        if (isCloudinary && !isVideo && optimizeImage) {
+          // Insert f_auto,q_auto right after /image/upload/ if not already transformed
+          finalUrl = finalUrl.replace(
+            /(\/image\/upload\/)(?!(?:[^/]*[,_][^/]*\/))/,
+            '$1f_auto,q_auto/'
+          );
+        }
+
+        return {
+          valid: true,
+          url: finalUrl,
+          isCloudinary,
+          type: isVideo ? 'video' : 'image',
+          sourceLabel: isCloudinary ? 'Cloudinary' : 'HTTPS URL'
+        };
+      }
+
+      // IndexedDB snapshot backup (secondary offline fallback)
+      function openCacheDb() {
+        return new Promise((resolve) => {
+          if (!('indexedDB' in window)) return resolve(null);
+          const req = indexedDB.open(IDB_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+              req.result.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+      }
+
+      async function saveLocalSnapshot() {
+        try {
+          localStorage.setItem(LS_HERO_KEY, JSON.stringify(state.heroSlots));
+          localStorage.setItem(LS_GALLERY_KEY, JSON.stringify(state.gallery));
+          const db = await openCacheDb();
+          if (db) {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(
+              { heroSlots: state.heroSlots, gallery: state.gallery, savedAt: Date.now() },
+              'latest'
+            );
+          }
+        } catch (_) {}
+      }
+
+      async function loadLocalSnapshot() {
+        try {
+          const heroRaw = localStorage.getItem(LS_HERO_KEY);
+          const galRaw = localStorage.getItem(LS_GALLERY_KEY);
+          if (heroRaw || galRaw) {
+            const parsedHero = heroRaw ? JSON.parse(heroRaw) : null;
+            const parsedGal = galRaw ? JSON.parse(galRaw) : null;
+            if (Array.isArray(parsedHero) && parsedHero.length === HERO_COUNT) {
+              state.heroSlots = parsedHero.map((s, i) => ({
+                ...createDefaultHeroSlots()[i],
+                ...s,
+                slot: i + 1,
+                fallbackSrc: buildFallbackArtwork(`Slot ${i + 1}`)
+              }));
+            }
+            if (Array.isArray(parsedGal) && parsedGal.length) {
+              state.gallery = parsedGal;
+            }
+            return true;
+          }
+          const db = await openCacheDb();
+          if (db) {
+            const snap = await new Promise((resolve) => {
+              const tx = db.transaction(IDB_STORE, 'readonly');
+              const r = tx.objectStore(IDB_STORE).get('latest');
+              r.onsuccess = () => resolve(r.result || null);
+              r.onerror = () => resolve(null);
+            });
+            if (snap && Array.isArray(snap.heroSlots)) {
+              state.heroSlots = snap.heroSlots;
+              if (Array.isArray(snap.gallery)) state.gallery = snap.gallery;
+              return true;
+            }
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      function applyManifestPayload(manifest, label) {
+        if (!manifest || typeof manifest !== 'object') return false;
+        let applied = false;
+
+        if (Array.isArray(manifest.heroSlides)) {
+          const base = createDefaultHeroSlots();
+          manifest.heroSlides.forEach((item) => {
+            const idx = Number(item.slot) - 1;
+            if (idx < 0 || idx >= HERO_COUNT) return;
+            const url = String(item.src || item.url || item.secure_url || '').trim();
+            if (!url) return;
+            const isCld = /res\.cloudinary\.com/i.test(url);
+            base[idx] = {
+              slot: idx + 1,
+              titleEn: item.titleEn || item.title_en || item.title || `Showcase Slot ${idx + 1}`,
+              titleKn: item.titleKn || item.title_kn || `ಶಾಲಾ ಕ್ಷಣ ${idx + 1}`,
+              type: item.type === 'video' ? 'video' : 'image',
+              source: isCld ? 'cloudinary' : (url.startsWith('http') ? 'url' : 'repo'),
+              src: url,
+              fallbackSrc: buildFallbackArtwork(`Slot ${idx + 1}`)
+            };
+            applied = true;
+          });
+          if (applied) state.heroSlots = base;
+        }
+
+        if (Array.isArray(manifest.gallery) && manifest.gallery.length) {
+          state.gallery = manifest.gallery.map((g, idx) => ({
+            id: g.id || `mf-${idx}`,
+            titleEn: g.titleEn || g.title_en || g.title || 'School Activity',
+            titleKn: g.titleKn || g.title_kn || 'ಶಾಲಾ ಚಟುವಟಿಕೆ',
+            category: g.category || (g.type === 'video' ? 'Videos' : 'Photos'),
+            type: g.type === 'video' ? 'video' : 'image',
+            source: /res\.cloudinary\.com/i.test(g.src || '') ? 'cloudinary' : 'manifest',
+            src: g.src || g.url || '',
+            date: g.date || new Date().toISOString().slice(0, 10)
+          }));
+          applied = true;
+        }
+
+        if (applied) {
+          state.dataSource = label;
+          state.dataSourceKind = 'remote';
+          saveLocalSnapshot();
+        }
+        return applied;
+      }
+
+      async function hydratePortalData() {
+        const candidates = [];
+        if (state.remoteManifestUrl) {
+          candidates.push({ url: state.remoteManifestUrl, label: 'Remote JSON Feed' });
+        }
+        if (window.location.protocol !== 'file:') {
+          candidates.push({ url: './manifest.json', label: 'GitHub Pages manifest.json' });
+        }
+
+        for (const c of candidates) {
+          try {
+            const sep = c.url.includes('?') ? '&' : '?';
+            const res = await fetch(`${c.url}${sep}v=${Date.now()}`, { cache: 'no-store' });
+            if (res.ok) {
+              const json = await res.json();
+              if (applyManifestPayload(json, c.label)) {
+                updateSyncBanner();
+                return;
+              }
+            }
+          } catch (_) {}
+        }
+
+        const hadLocal = await loadLocalSnapshot();
+        if (hadLocal) {
+          state.dataSource = 'Local Cache (IndexedDB/localStorage)';
+          state.dataSourceKind = 'local';
+        } else {
+          state.dataSource = 'Default Slots';
+          state.dataSourceKind = 'default';
+        }
+        updateSyncBanner();
+      }
+
+      function updateSyncBanner() {
+        const dot = el('syncDot');
+        const label = el('syncSourceLabel');
+        const detail = el('syncDetailText');
+
+        if (state.dataSourceKind === 'remote') {
+          dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+          label.className = 'font-semibold text-emerald-300';
+          detail.textContent = 'Synced across devices via shared manifest.';
+        } else if (state.dataSourceKind === 'local') {
+          dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+          label.className = 'font-semibold text-amber-300';
+          detail.textContent = 'Showing this browser’s cache. Export & commit manifest.json to GitHub Pages for other devices.';
+        } else {
+          dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0';
+          label.className = 'font-semibold text-sky-300';
+          detail.textContent = 'Using built-in defaults. Paste Cloudinary URLs in Admin (1234) and publish manifest.json.';
+        }
+        label.textContent = `Source: ${state.dataSource}`;
+      }
+
+      function applyLanguage() {
+        const dict = I18N[state.lang] || I18N.en;
+        document.querySelectorAll('[data-i18n]').forEach((node) => {
+          const k = node.getAttribute('data-i18n');
+          if (dict[k]) node.textContent = dict[k];
+        });
+        localStorage.setItem(LS_LANG_KEY, state.lang);
+        renderHeroCaptions();
+      }
+
+      function renderHero() {
+        const container = el('heroSlidesContainer');
+        const dots = el('heroDots');
+        container.innerHTML = '';
+        dots.innerHTML = '';
+
+        state.heroSlots.forEach((slot, idx) => {
+          const slide = document.createElement('div');
+          slide.className = `hero-slide absolute inset-0 w-full h-full ${idx === state.activeSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`;
+
+          if (slot.type === 'video' && slot.src) {
+            const vid = document.createElement('video');
+            vid.src = slot.src;
+            vid.className = 'w-full h-full object-cover';
+            vid.autoplay = idx === state.activeSlide;
+            vid.loop = true;
+            vid.muted = true;
+            vid.playsInline = true;
+            slide.appendChild(vid);
+          } else {
+            const img = document.createElement('img');
+            img.src = slot.src || slot.fallbackSrc;
+            img.alt = slot.titleEn || `Slot ${slot.slot}`;
+            img.className = `w-full h-full object-cover ${idx === state.activeSlide ? 'hero-drift-active' : ''}`;
+            img.onerror = () => {
+              if (img.src !== slot.fallbackSrc) {
+                img.src = slot.fallbackSrc;
+              }
+            };
+            slide.appendChild(img);
+          }
+          container.appendChild(slide);
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.textContent = String(slot.slot);
+          dot.className = `w-7 h-7 rounded-full text-xs font-bold transition ${
+            idx === state.activeSlide
+              ? 'bg-[#0f4c5c] text-white scale-110'
+              : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+          }`;
+          dot.addEventListener('click', () => goToSlide(idx));
+          dots.appendChild(dot);
+        });
+
+        renderHeroCaptions();
+      }
+
+      function renderHeroCaptions() {
+        const slot = state.heroSlots[state.activeSlide] || state.heroSlots[0];
+        el('heroCounter').textContent = `${state.activeSlide + 1} / ${HERO_COUNT}`;
+        el('heroSlotBadge').textContent = `SLOT ${String(slot.slot).padStart(2, '0')}`;
+        el('heroSourceBadge').textContent = slot.source.toUpperCase();
+        el('heroCaptionEn').textContent = state.lang === 'kn' ? (slot.titleKn || slot.titleEn) : (slot.titleEn || slot.titleKn);
+        el('heroCaptionKn').textContent = state.lang === 'kn' ? (slot.titleEn || '') : (slot.titleKn || '');
+      }
+
+      function goToSlide(index) {
+        state.activeSlide = ((index % HERO_COUNT) + HERO_COUNT) % HERO_COUNT;
+        renderHero();
+      }
+
+      function startHeroDrift() {
+        clearInterval(state.driftTimer);
+        state.driftTimer = setInterval(() => goToSlide(state.activeSlide + 1), 6000);
+      }
+
+      // Gallery rendering + IntersectionObserver video autoplay
+      let videoObserver = null;
+      function renderGallery() {
+        const grid = el('galleryGrid');
+        const filtered = state.gallery.filter((item) => {
+          if (state.galleryFilter === 'All') return true;
+          if (state.galleryFilter === 'Photos') return item.type === 'image';
+          if (state.galleryFilter === 'Videos') return item.type === 'video';
+          return item.category === state.galleryFilter;
+        });
+
+        grid.innerHTML = '';
+        if (videoObserver) videoObserver.disconnect();
+        videoObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const vid = entry.target;
+              if (entry.isIntersecting) vid.play().catch(() => {});
+              else vid.pause();
+            });
+          },
+          { threshold: 0.45 }
+        );
+
+        filtered.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col cursor-pointer hover:shadow-md transition';
+
+          const mediaBox = document.createElement('div');
+          mediaBox.className = 'relative h-52 bg-slate-900 overflow-hidden';
+
+          if (item.type === 'video' && item.src) {
+            const vid = document.createElement('video');
+            vid.src = item.src;
+            vid.muted = true;
+            vid.loop = true;
+            vid.playsInline = true;
+            vid.className = 'w-full h-full object-cover';
+            mediaBox.appendChild(vid);
+            videoObserver.observe(vid);
+          } else {
+            const img = document.createElement('img');
+            img.src = item.src || buildFallbackArtwork(item.titleEn);
+            img.alt = item.titleEn;
+            img.className = 'w-full h-full object-cover';
+            img.onerror = () => {
+              img.src = buildFallbackArtwork(item.titleEn);
+            };
+            mediaBox.appendChild(img);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'p-4 flex-1 flex flex-col justify-between gap-2';
+          body.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-[#0f4c5c]">${item.category}</span>
+                <span class="text-[11px] text-slate-400 mono">${item.date || ''}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">${state.lang === 'kn' ? (item.titleKn || item.titleEn) : item.titleEn}</h3>
+              <p class="font-kn text-xs text-slate-500">${state.lang === 'kn' ? item.titleEn : (item.titleKn || '')}</p>
+            </div>
+          `;
+
+          card.appendChild(mediaBox);
+          card.appendChild(body);
+          card.addEventListener('click', () => openLightbox(item));
+          grid.appendChild(card);
+        });
+      }
+
+      function openLightbox(item) {
+        el('lightboxTitle').textContent = item.titleEn || 'Media Preview';
+        el('lightboxSub').textContent = item.titleKn || '';
+        const stage = el('lightboxStage');
+        stage.innerHTML = '';
+
+        if (item.type === 'video' && item.src) {
+          const vid = document.createElement('video');
+          vid.src = item.src;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.playsInline = true;
+          vid.className = 'max-h-[68vh] w-auto rounded-xl';
+          stage.appendChild(vid);
+        } else {
+          const img = document.createElement('img');
+          img.src = item.src || buildFallbackArtwork(item.titleEn);
+          img.alt = item.titleEn;
+          img.className = 'max-h-[68vh] w-auto object-contain rounded-xl';
+          stage.appendChild(img);
+        }
+        el('lightboxModal').classList.remove('hidden');
+        el('lightboxModal').classList.add('flex');
+      }
+
+      function buildManifestJson() {
+        return {
+          school: 'GHPS Karlakoppa',
+          schoolKannada: 'ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ',
+          taluk: 'Badami',
+          district: 'Bagalkot',
+          updatedAt: new Date().toISOString(),
+          heroSlides: state.heroSlots.map((s) => ({
+            slot: s.slot,
+            titleEn: s.titleEn,
+            titleKn: s.titleKn,
+            type: s.type,
+            src: s.source === 'default' ? '' : s.src
+          })),
+          gallery: state.gallery.filter((g) => g.source !== 'default').map((g) => ({
+            id: g.id,
+            titleEn: g.titleEn,
+            titleKn: g.titleKn,
+            category: g.category,
+            type: g.type,
+            src: g.src,
+            date: g.date
+          }))
+        };
+      }
+
+      function renderMisReport() {
+        const configured = state.heroSlots.filter((s) => s.source !== 'default').length;
+        const cldCount =
+          state.heroSlots.filter((s) => s.source === 'cloudinary').length +
+          state.gallery.filter((g) => g.source === 'cloudinary').length;
+
+        el('misTimestamp').textContent = `Generated: ${new Date().toLocaleString()}`;
+        el('misHeroCount').textContent = `${configured} / ${HERO_COUNT}`;
+        el('misCloudinaryCount').textContent = String(cldCount);
+        el('misGalleryCount').textContent = String(state.gallery.length);
+        el('misSourceText').textContent = state.dataSource;
+
+        el('misTableBody').innerHTML = state.heroSlots
+          .map(
+            (s) => `
+          <tr>
+            <td class="p-2 border border-slate-200 mono font-bold">${s.slot}</td>
+            <td class="p-2 border border-slate-200">${s.titleEn} <span class="font-kn text-slate-500">/ ${s.titleKn}</span></td>
+            <td class="p-2 border border-slate-200">${s.source}</td>
+            <td class="p-2 border border-slate-200 mono text-xs break-all">${s.src || '—'}</td>
+          </tr>`
+          )
+          .join('');
+
+        el('manifestPreviewArea').value = JSON.stringify(buildManifestJson(), null, 2);
+      }
+
+      function populateSlotDropdowns() {
+        const options = Array.from({ length: HERO_COUNT }, (_, i) => `<option value="${i + 1}">Slot ${i + 1}</option>`).join('');
+        el('loginSlot').innerHTML = options;
+        el('cldSlot').innerHTML = options;
+      }
+
+      function updateCloudinaryPreview() {
+        const raw = el('cldUrlInput').value.trim();
+        const optImg = el('cldOptimizeImg').checked;
+        const frame = el('cldPreviewFrame');
+        const badge = el('cloudinaryDiagBadge');
+        const msg = el('cldValidationMsg');
+        const cleanedBox = el('cldCleanedUrl');
+
+        if (!raw) {
+          badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700';
+          badge.textContent = 'Waiting for URL';
+          msg.textContent = '';
+          cleanedBox.textContent = 'Cleaned URL: —';
+          frame.innerHTML = 'Paste a Cloudinary URL to preview';
+          return;
+        }
+
+        const res = parseCloudinaryOrHttpsUrl(raw, optImg);
+        if (!res.valid) {
+          badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700';
+          badge.textContent = 'Invalid URL';
+          msg.className = 'text-xs mt-1 text-rose-600 font-medium';
+          msg.textContent = res.error;
+          cleanedBox.textContent = 'Cleaned URL: —';
+          frame.innerHTML = `<span class="text-rose-300">${res.error}</span>`;
+          return;
+        }
+
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+        badge.textContent = `${res.sourceLabel} • ${res.type.toUpperCase()}`;
+        msg.className = 'text-xs mt-1 text-emerald-700';
+        msg.textContent = res.isCloudinary ? 'Verified Cloudinary HTTPS URL.' : 'Valid HTTPS URL.';
+        cleanedBox.textContent = `Cleaned URL: ${res.url}`;
+
+        frame.innerHTML = '';
+        if (res.type === 'video') {
+          const vid = document.createElement('video');
+          vid.src = res.url;
+          vid.controls = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.className = 'w-full h-full object-contain';
+          vid.onerror = () => {
+            frame.innerHTML = '<span class="text-rose-300">Video failed to load. Check Cloudinary public delivery &amp; MP4 codec.</span>';
+          };
+          frame.appendChild(vid);
+        } else {
+          const img = document.createElement('img');
+          img.src = res.url;
+          img.alt = 'Cloudinary preview';
+          img.className = 'w-full h-full object-contain';
+          img.onload = () => {
+            badge.textContent = `${res.sourceLabel} • Loaded OK`;
+          };
+          img.onerror = () => {
+            badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+            badge.textContent = 'Preview Error';
+            frame.innerHTML = '<span class="text-amber-200">Image failed to load. Verify URL is public (HTTP 200) in an Incognito tab.</span>';
+          };
+          frame.appendChild(img);
+        }
+      }
+
+      function unlockAdminWorkspace() {
+        state.adminUnlocked = true;
+        el('adminPinGate').classList.add('hidden');
+        el('adminWorkspace').classList.remove('hidden');
+        el('remoteManifestUrlInput').value = state.remoteManifestUrl;
+        renderMisReport();
+        updateCloudinaryPreview();
+      }
+
+      function openAdminModal() {
+        el('adminModal').classList.remove('hidden');
+        el('adminModal').classList.add('flex');
+        if (state.adminUnlocked) unlockAdminWorkspace();
+      }
+
+      function closeAdminModal() {
+        el('adminModal').classList.add('hidden');
+        el('adminModal').classList.remove('flex');
+      }
+
+      // Event Wiring
+      el('btnOpenAdminTop').addEventListener('click', openAdminModal);
+      el('btnCloseAdmin').addEventListener('click', closeAdminModal);
+      el('btnCloseLightbox').addEventListener('click', () => {
+        el('lightboxModal').classList.add('hidden');
+        el('lightboxModal').classList.remove('flex');
+        el('lightboxStage').innerHTML = '';
+      });
+
+      el('btnPrevSlide').addEventListener('click', () => goToSlide(state.activeSlide - 1));
+      el('btnNextSlide').addEventListener('click', () => goToSlide(state.activeSlide + 1));
+
+      el('btnLangToggle').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'kn' : 'en';
+        applyLanguage();
+        renderGallery();
+        renderMisReport();
+      });
+
+      el('btnRefreshManifest').addEventListener('click', async () => {
+        await hydratePortalData();
+        renderHero();
+        renderGallery();
+        renderMisReport();
+        showToast('Sync check complete', 'info');
+      });
+
+      el('btnPrintMis').addEventListener('click', () => {
+        renderMisReport();
+        window.print();
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.galleryFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = `filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold ${
+              active ? 'bg-[#0f4c5c] text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+            }`;
+          });
+          renderGallery();
+        });
+      });
+
+      el('adminPinForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const ok = await verifyPin(el('adminPinInput').value);
+        if (ok) {
+          el('pinErrorMsg').classList.add('hidden');
+          unlockAdminWorkspace();
+          showToast('Admin unlocked', 'success');
+        } else {
+          el('pinErrorMsg').textContent = 'Invalid PIN. Default PIN is 1234.';
+          el('pinErrorMsg').classList.remove('hidden');
+        }
+      });
+
+      el('loginTarget').addEventListener('change', () => {
+        el('loginSlotWrap').style.display = el('loginTarget').value === 'hero' ? 'block' : 'none';
+      });
+
+      el('btnLoginJumpPaste').addEventListener('click', async () => {
+        const pinVal = el('loginQuickPin').value || el('adminPinInput').value;
+        const ok = await verifyPin(pinVal);
+        if (!ok) {
+          el('pinErrorMsg').textContent = 'Enter PIN 1234 to unlock and load the Cloudinary link.';
+          el('pinErrorMsg').classList.remove('hidden');
+          return;
+        }
+        unlockAdminWorkspace();
+        const pasted = el('loginCloudinaryUrl').value.trim();
+        if (pasted) {
+          el('cldTarget').value = el('loginTarget').value;
+          el('cldSlotWrap').style.display = el('cldTarget').value === 'hero' ? 'block' : 'none';
+          el('cldSlot').value = el('loginSlot').value;
+          el('cldUrlInput').value = pasted;
+          updateCloudinaryPreview();
+        }
+        showToast('Unlocked & loaded in Cloudinary Publisher', 'success');
+      });
+
+      el('cldTarget').addEventListener('change', () => {
+        el('cldSlotWrap').style.display = el('cldTarget').value === 'hero' ? 'block' : 'none';
+      });
+
+      el('cldUrlInput').addEventListener('input', updateCloudinaryPreview);
+      el('cldOptimizeImg').addEventListener('change', updateCloudinaryPreview);
+
+      el('cloudinaryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const parsed = parseCloudinaryOrHttpsUrl(el('cldUrlInput').value, el('cldOptimizeImg').checked);
+        if (!parsed.valid) {
+          showToast(parsed.error, 'error');
+          return;
+        }
+
+        const target = el('cldTarget').value;
+        const titleEn = el('cldTitleEn').value.trim() || 'GHPS Karlakoppa Highlight';
+        const titleKn = el('cldTitleKn').value.trim() || 'ಕರ್ಲಕೊಪ್ಪ ಶಾಲಾ ಕ್ಷಣ';
+        const category = el('cldCategory').value;
+
+        if (target === 'hero') {
+          const slotIdx = Number(el('cldSlot').value) - 1;
+          state.heroSlots[slotIdx] = {
+            slot: slotIdx + 1,
+            titleEn,
+            titleKn,
+            type: parsed.type,
+            source: parsed.isCloudinary ? 'cloudinary' : 'url',
+            src: parsed.url,
+            fallbackSrc: buildFallbackArtwork(`Slot ${slotIdx + 1}`)
+          };
+          state.activeSlide = slotIdx;
+          showToast(`Saved to Hero Slot ${slotIdx + 1}`, 'success');
+        } else {
+          state.gallery.unshift({
+            id: `cld-${Date.now()}`,
+            titleEn,
+            titleKn,
+            category: parsed.type === 'video' ? 'Videos' : category,
+            type: parsed.type,
+            source: parsed.isCloudinary ? 'cloudinary' : 'url',
+            src: parsed.url,
+            date: new Date().toISOString().slice(0, 10)
+          });
+          showToast('Added to Gallery', 'success');
+        }
+
+        state.dataSource = 'Local Cache (Publish manifest.json for other devices)';
+        state.dataSourceKind = 'local';
+        await saveLocalSnapshot();
+        updateSyncBanner();
+        renderHero();
+        renderGallery();
+        renderMisReport();
+      });
+
+      el('btnResetSlot').addEventListener('click', async () => {
+        const slotIdx = Number(el('cldSlot').value) - 1;
+        const defaults = createDefaultHeroSlots();
+        state.heroSlots[slotIdx] = defaults[slotIdx];
+        await saveLocalSnapshot();
+        renderHero();
+        renderMisReport();
+        el('cldUrlInput').value = '';
+        updateCloudinaryPreview();
+        showToast(`Hero Slot ${slotIdx + 1} reset`, 'info');
+      });
+
+      el('btnSaveRemoteUrl').addEventListener('click', async () => {
+        const url = el('remoteManifestUrlInput').value.trim();
+        state.remoteManifestUrl = url;
+        localStorage.setItem(LS_REMOTE_MANIFEST_KEY, url);
+        await hydratePortalData();
+        renderHero();
+        renderGallery();
+        renderMisReport();
+      });
+
+      el('btnDownloadManifest').addEventListener('click', () => {
+        const jsonStr = JSON.stringify(buildManifestJson(), null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'manifest.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        showToast('Downloaded manifest.json', 'success');
+      });
+
+      el('btnCopyManifest').addEventListener('click', () => {
+        const area = el('manifestPreviewArea');
+        area.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied manifest.json to clipboard', 'success');
+        } catch (_) {
+          showToast('Select and copy from the JSON box', 'info');
+        }
+      });
+
+      el('btnClearLocalCache').addEventListener('click', async () => {
+        localStorage.removeItem(LS_HERO_KEY);
+        localStorage.removeItem(LS_GALLERY_KEY);
+        try {
+          if ('indexedDB' in window) indexedDB.deleteDatabase(IDB_DB_NAME);
+        } catch (_) {}
+        state.heroSlots = createDefaultHeroSlots();
+        state.gallery = createDefaultGallery();
+        await hydratePortalData();
+        renderHero();
+        renderGallery();
+        renderMisReport();
+        showToast('Cleared local cache', 'info');
+      });
+
+      // Boot
+      populateSlotDropdowns();
+      applyLanguage();
+      hydratePortalData().then(() => {
+        renderHero();
+        renderGallery();
+        renderMisReport();
+        startHeroDrift();
+      });
+    })();
+  </script>
+</body>
+</html>
